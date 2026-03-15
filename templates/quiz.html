@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Político - Pergunta {{ session.indice + 1 }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: {% if perguntas|length > 0 %}{{ ((session.indice + 1) / perguntas|length) * 100 }}{% else %}0{% endif %}%;
+            transition: width 0.5s ease;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .question-number {
+            color: #666;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: #495057;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .option-text {
+            color: #6c757d;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .counter {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        
+        <div class="question-number">
+            Pergunta {{ session.indice + 1 }} de {{ perguntas|length }}
+        </div>
+        
+        <h1>Quiz Político</h1>
+        
+        <div class="question-text">
+            {{ pergunta.texto }}
+        </div>
+        
+        <form method="post">
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="opcao" value="a" required>
+                    <span class="option-label">A)</span>
+                    <span class="option-text">{{ pergunta.a }}</span>
+                </label>
+                
+                <label class="option">
+                    <input type="radio" name="opcao" value="b">
+                    <span class="option-label">B)</span>
+                    <span class="option-text">{{ pergunta.b }}</span>
+                </label>
+                
+                <label class="option">
+                    <input type="radio" name="opcao" value="c">
+                    <span class="option-label">C)</span>
+                    <span class="option-text">{{ pergunta.c }}</span>
+                </label>
+                
+                <label class="option">
+                    <input type="radio" name="opcao" value="d">
+                    <span class="option-label">D)</span>
+                    <span class="option-text">{{ pergunta.d }}</span>
+                </label>
+            </div>
+            
+            <button type="submit">
+                {% if session.indice + 1 == perguntas|length %}
+                Ver Resultado
+                {% else %}
+                Próxima Pergunta
+                {% endif %}
+            </button>
+        </form>
+        
+        <div class="counter">
+            Pontuação acumulada: {{ session.total }}
+        </div>
+    </div>
+</body>
+</html>

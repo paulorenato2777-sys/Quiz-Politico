@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - Quiz Político</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .result-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 36px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .score-display {
+            font-size: 120px;
+            font-weight: bold;
+            margin: 40px 0;
+            color: #333;
+        }
+        
+        .political-spectrum {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #FF0000, #FFA500, #FFFF00, #008000, #0000FF);
+            height: 60px;
+            border-radius: 30px;
+            margin: 40px 0;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .spectrum-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .pointer {
+            position: absolute;
+            top: -30px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #333;
+            transform: translateX(-50%);
+            left: {{ ((total + 28) / 56) * 100 }}%;
+        }
+        
+        .classification {
+            font-size: 32px;
+            color: #2c3e50;
+            margin: 30px 0;
+            font-weight: 600;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 6px solid #667eea;
+        }
+        
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .score-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 4px solid #667eea;
+        }
+        
+        .score-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .score-box p {
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 30px 0;
+            text-align: left;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 6px solid #4CAF50;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-restart {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+        
+        .btn-home {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .explanation {
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <h1>🏛️ Resultado do Quiz Político</h1>
+        
+        <div class="score-display">{{ total }} pontos</div>
+        
+        <div class="classification">
+            {{ aspecto }}
+        </div>
+        
+        <div class="political-spectrum">
+            <div class="spectrum-labels">
+                <span>Extrema Esquerda</span>
+                <span>Centro</span>
+                <span>Extrema Direita</span>
+            </div>
+            <div class="pointer"></div>
+        </div>
+        
+        <div class="description">
+            <h3>📊 O que sua pontuação significa:</h3>
+            <p>
+                Seu resultado de <strong>{{ total }} pontos</strong> posiciona você no espectro político como 
+                <strong>{{ aspecto }}</strong>. Isso indica suas preferências em relação a políticas econômicas, 
+                sociais e de governo com base nas suas respostas às 7 questões do quiz.
+            </p>
+        </div>
+        
+        <div class="score-details">
+            <div class="score-box">
+                <h3>🔹 Pontuação Final</h3>
+                <p>{{ total }} pontos</p>
+            </div>
+            <div class="score-box">
+                <h3>🎯 Faixa do Espectro</h3>
+                <p>{{ aspecto }}</p>
+            </div>
+            <div class="score-box">
+                <h3>📈 Posição no Gráfico</h3>
+                <p>{{ ((total + 28) / 56 * 100)|round(1) }}% à direita</p>
+            </div>
+            <div class="score-box">
+                <h3>📝 Total de Perguntas</h3>
+                <p>7 questões</p>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <a href="/" class="btn btn-restart">Refazer o Quiz</a>
+            <a href="/" class="btn btn-home">Voltar ao Início</a>
+        </div>
+        
+        <div class="explanation">
+            Nota: Este quiz é uma simplificação educativa do espectro político. 
+            As posições reais são mais complexas e multifacetadas.
+        </div>
+    </div>
+</body>
+</html>
