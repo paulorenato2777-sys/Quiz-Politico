@@ -1,7 +1,7 @@
 
 
 from flask import Flask, render_template, request, redirect, session
-
+from db_config import salvar_resultado
 app = Flask(__name__)
 app.secret_key = "chave_simples"
 
@@ -100,31 +100,68 @@ def classificar(total):
 
 @app.route("/", methods=["GET", "POST"])
 def quiz():
-    # inicia sessão
     if "indice" not in session:
         session["indice"] = 0
         session["total"] = 0
 
-    # quando responde
     if request.method == "POST":
         escolha = request.form["opcao"]
         session["total"] += pontos[escolha]
         session["indice"] += 1
 
         if session["indice"] >= len(perguntas):
-            return redirect("/resultado")
+            return redirect("/formulario")  # muda pra página do nome
 
     pergunta_atual = perguntas[session["indice"]]
     return render_template("quiz.html", pergunta=pergunta_atual)
 
+# NOVA ROTA: formulário pra digitar o nome
+@app.route("/formulario", methods=["GET", "POST"])
+def formulario():
+    if request.method == "POST":
+        nome = request.form["nome"]
+        session["nome_usuario"] = nome
+        return redirect("/resultado")
+    
+    return '''
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Seu Nome</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+            body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+            .container { background: white; border-radius: 20px; padding: 50px; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+            h1 { color: #333; margin-bottom: 30px; }
+            input { width: 100%; padding: 15px; font-size: 18px; border: 2px solid #ddd; border-radius: 10px; margin-bottom: 20px; }
+            button { background: linear-gradient(90deg, #667eea, #764ba2); color: white; border: none; padding: 15px; font-size: 18px; border-radius: 10px; cursor: pointer; width: 100%; }
+            button:hover { transform: translateY(-2px); }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🏛️ Digite seu nome</h1>
+            <form method="post">
+                <input type="text" name="nome" placeholder="Seu nome aqui..." required>
+                <button type="submit">Ver Resultado</button>
+            </form>
+        </div>
+    </body>
+    </html>
+    '''
 
 @app.route("/resultado")
 def resultado():
     total = session["total"]
     aspecto = classificar(total)
-
+    nome = session.get("nome_usuario", "Anônimo")
+    
+    # salva no banco de dados
+    salvar_resultado(nome, total, aspecto)
+    
     session.clear()
-
+    
     return render_template("resultado.html", total=total, aspecto=aspecto)
 
 if __name__ == "__main__":
