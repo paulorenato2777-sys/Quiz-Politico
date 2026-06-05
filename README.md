@@ -25,14 +25,14 @@ Este é um projeto de aplicação web que identifica o posicionamento político 
 
 ---
 
-## 📁 Estrutura do Projeto
-├── app.py
-├── db_config.py
-├── templates/
-│ ├── quiz.html
-│ └── resultado.html
-├── quiz_politico.db
-└── README.md
+## 📁 Estrutura do Projeto  
+* ├── app.py  
+* ├── db_config.py  
+* ├── templates/  
+* │   ├── quiz.html  
+* │   └── resultado.html  
+* ├── quiz_politico.db  
+* └── README.md  
 
 ## ⚙️ Como Instalar e Rodar
 
