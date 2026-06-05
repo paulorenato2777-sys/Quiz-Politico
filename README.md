@@ -1,45 +1,39 @@
 # 🗳️ Quiz de Espectro Político - Backend Python
 
-Este é um projeto de aplicação web focado na construção de lógica de processamento de dados e gerenciamento de estados utilizando **Python** e o micro-framework **Flask**.
-
-> **Nota Técnica:** Este projeto foi desenvolvido com foco total no **Backend**. A interface visual (Frontend) foi gerada com auxílio de IA para servir de suporte à visualização da lógica implementada no servidor.
+Este é um projeto de aplicação web que identifica o posicionamento político do usuário através de 7 perguntas sobre temas como economia, impostos, leis trabalhistas, liberdades individuais, entre outros.
 
 ---
 
 ## 🚀 Desafios Técnicos Resolvidos (Foco em Backend)
 
-O objetivo principal foi criar um sistema de quiz funcional que lidasse com o fluxo de dados entre o servidor e o usuário de forma eficiente:
+- **Gerenciamento de Sessão:** Uso do `session` do Flask para guardar o progresso e a pontuação do usuário durante o quiz.
 
-- **Gerenciamento de Sessão (State Management):** Utilização do `session` do Flask para persistir o progresso do usuário e a pontuação acumulada entre as requisições HTTP, garantindo a integridade dos dados durante a navegação.
+- **Algoritmo de Classificação:** Conversão da pontuação numérica (-28 a +28) em 13 faixas do espectro político (Extrema Esquerda → Extrema Direita).
 
-- **Algoritmo de Classificação:** Implementação de uma lógica de mapeamento que traduz valores numéricos brutos em 13 faixas distintas de classificação política através de funções Python.
+- **Tratamento de Rotas:** Organização de rotas `GET` para exibição e `POST` para processamento dos dados dos formulários.
 
-- **Tratamento de Rotas e Verbos HTTP:** Organização de rotas `GET` para renderização e `POST` para captura e processamento de dados de formulários.
+- **Banco de Dados:** Utilização do **SQLite** para armazenar nome, pontuação e classificação de cada participante.
 
-- **Integração com Template Engine:** Uso de **Jinja2** para injetar lógica de Backend diretamente no HTML, permitindo que a interface mude dinamicamente conforme o progresso do quiz.
-
-- **Lógica de Normalização:** Cálculo matemático para converter a pontuação final em uma escala percentual para o posicionamento dinâmico de elementos no frontend.
-
+- **Lógica de Normalização:** Cálculo matemático para posicionar dinamicamente o ponteiro no gráfico do espectro político.
 ---
-
 ## 🛠️ Tecnologias Utilizadas
 
 - **Linguagem:** Python 3.x  
 - **Framework:** Flask  
-- **Template Engine:** Jinja2  
+- **Banco de Dados:** SQLite  
 - **Estilização:** CSS3 (Flexbox/Grid)
 
 ---
 
 ## 📁 Estrutura do Projeto
 
-```text
 ├── app.py              # Core da aplicação: Rotas, lógica de negócio e dados
-├── templates/          # Camada de visualização (Renderização via Jinja2)
+├── db_config.py        # Conexão e funções do banco de dados SQLite
+├── templates/          # Camada de visualização
 │   ├── quiz.html       # Template dinâmico de perguntas
-│   └── resultado.html  # Processamento e exibição do resultado final
+│   └── resultado.html  # Exibição do resultado final
+├── quiz_politico.db    # Banco de dados SQLite (criado automaticamente)
 └── README.md
-```
 
 ---
 
@@ -65,15 +59,13 @@ python app.py
 
 ## 📈 Próximas Implementações (Roadmap)
 
-O projeto está em constante evolução. Os próximos passos focam em persistência e escalabilidade:
-
-- **Persistência de Dados (SQL):** Migração do armazenamento de perguntas e logs de resultados para um banco de dados relacional (SQLite/PostgreSQL) utilizando SQLAlchemy.
-
-- **Hospedagem em Nuvem:** Deploy da aplicação no PythonAnywhere para torná-la acessível publicamente via URL.
-
-- **Banco de Dados na Nuvem:** Integração com banco de dados gerenciado para garantir persistência dos dados.
+O projeto está em constante evolução. Os próximos passos incluem:
 
 - **Dashboard Administrativo:** Criação de uma área protegida para visualizar estatísticas globais e métricas do sistema.
+
+- **Mais Perguntas:** Ampliar o banco de perguntas para tornar o quiz mais preciso.
+
+- **Gráficos e Visualizações:** Exibir tendências e distribuição dos resultados em gráficos interativos.
 
 ---
 
