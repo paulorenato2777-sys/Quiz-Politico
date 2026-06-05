@@ -26,7 +26,6 @@ Este é um projeto de aplicação web que identifica o posicionamento político 
 ---
 
 ## 📁 Estrutura do Projeto
-
 ├── app.py              # Core da aplicação: Rotas, lógica de negócio e dados
 ├── db_config.py        # Conexão e funções do banco de dados SQLite
 ├── templates/          # Camada de visualização
@@ -34,8 +33,6 @@ Este é um projeto de aplicação web que identifica o posicionamento político 
 │   └── resultado.html  # Exibição do resultado final
 ├── quiz_politico.db    # Banco de dados SQLite (criado automaticamente)
 └── README.md
-
----
 
 ## ⚙️ Como Instalar e Rodar
 
